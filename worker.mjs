@@ -731,6 +731,13 @@ dialog h2,dialog h1,#goal-drawer h1,#import-heading{font:500 clamp(19px,3vw,24px
  #goal-drawer input,#goal-drawer textarea{font-size:16px}
 
 }
+#grid .saved-tile .tile-check{opacity:0;pointer-events:none}
+#grid .saved-tile .tile-check:focus-visible{opacity:1;pointer-events:auto}
+@media (hover:hover){#grid .saved-tile:hover .tile-check{opacity:1;pointer-events:auto}}
+@media (hover:none),(pointer:coarse){
+ #grid .saved-tile .tile-check{opacity:1;pointer-events:auto;background:transparent;left:auto;right:0;bottom:0;width:44px;height:44px;justify-content:center}
+ #grid .saved-tile .tile-check .check-label{display:none}
+}
 @keyframes wave{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-10px) scale(1.08);box-shadow:0 0 0 3px #20499c,0 0 24px 8px rgba(30,74,155,.55)}100%{transform:translateY(0) scale(1)}}
 .cell.wave{animation:wave .9s ease-out var(--d,0s) both}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(2.4) rotate(-14deg)}12%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}20%{transform:translate(-50%,-50%) scale(1.07) rotate(-4deg)}28%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}86%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1) rotate(-4deg)}}
@@ -2139,7 +2146,7 @@ function friendGrid(friend) {
     }
     return grid;
 }
-`],"/sw.js":["application/javascript",`const CACHE = 'life-v24';
+`],"/sw.js":["application/javascript",`const CACHE = 'life-v25';
 const assets = ['/', '/app.js', '/tile-faces.js', '/style.css', '/manifest.json', '/icon.svg', '/welcome-portraits.jpg', '/club-crest.png', '/club-footer.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()));
