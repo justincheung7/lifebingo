@@ -19,3 +19,9 @@ The self-contained Cloudflare Worker in `worker.mjs` includes client assets and 
 Review the 24-goal migration on staging before deploying. A full legacy board omits square 25. A shorter board moves its last-square goal to an available position. The original card revision remains in storage.
 
 Optional email delivery requires EMAIL, MAIL_FROM, APP_URL and a monthly scheduled trigger on the first day of the month (UTC). The digest covers the prior UTC calendar month. Test with a staging sender before enabling delivery.
+
+## Private local development
+
+Run `npm ci --ignore-scripts` here first. Google must allow http://localhost:4173 as a JavaScript origin for the Life Bingo client. The preview server verifies the developer’s Google ID token before serving any simulated account, including [empty Activity](http://localhost:4173/activity-empty). Access expires after eight hours or a server restart. The deployed Worker does not include the developer panel.
+
+Edit the shadcn/ui controls in ui/controls.tsx and ui/build.tsx, then run `npm run build` to regenerate the marked HTML in the Worker. React runs only during the build. The Chinese navigation and mahjong tiles use the original app code.

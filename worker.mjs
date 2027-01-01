@@ -75,29 +75,28 @@ return tileFace;
     <section id="village" hidden></section>
     <section id="goal-list" hidden>
       <h1 id="list-heading">Write your goals</h1>
-      <label id="title-field" hidden>Board title<input id="list-title" maxlength="60" required></label>
+      <label id="title-field" hidden>Board title<!-- ui:title --><input data-slot="input" class="ui-field" id="list-title" maxLength="60" required=""/><!-- /ui:title --></label>
       <ol class="goal-instructions">
         <li>Write up to 24 goals in any order, or paste one per line. The 百搭 flower is your free square.</li>
         <li>Tap \u4E2D beside your most important goal to give it the center tile. Tap another to change your pick.</li>
         <li>Save your list to see your board. You can start with one goal and fill in the rest later.</li>
       </ol>
-      <button id="list-paste" aria-expanded="false" aria-controls="paste-panel">Paste a list of goals</button>
+      <!-- ui:paste --><button data-slot="button" data-variant="outline" data-size="default" class="ui-button ui-outline ui-normal" id="list-paste" aria-expanded="false" aria-controls="paste-panel">Paste a list of goals</button><!-- /ui:paste -->
       <div id="paste-panel" hidden>
-        <label>One goal per line<textarea id="list-lines" rows="5" maxlength="12000"></textarea></label>
-        <button id="list-apply">Add to list</button>
+        <label>One goal per line<!-- ui:lines --><textarea data-slot="textarea" class="ui-field" id="list-lines" rows="5" maxLength="12000"></textarea><!-- /ui:lines --></label>
+        <!-- ui:apply --><button data-slot="button" data-variant="outline" data-size="default" class="ui-button ui-outline ui-normal" id="list-apply">Add to list</button><!-- /ui:apply -->
         <p class="error" id="paste-error" role="status"></p>
       </div>
       <p>Choose your center goal with 中. The other tiles shuffle when you save a new goal list.</p><p id="written-count" aria-live="polite"></p>
       <div id="goal-rows"></div>
       <div id="list-actions" role="group" aria-label="Board actions"><p id="center-note" role="status"></p><p id="rows-error" class="error" role="status"></p>
-      <button id="list-save" class="primary">Save and see my board</button>
-      <button id="list-cancel" hidden>Cancel</button></div>
+      <!-- ui:actions --><button data-slot="button" data-variant="default" data-size="default" class="ui-button primary ui-normal" id="list-save">Save and see my board</button><button data-slot="button" data-variant="outline" data-size="default" class="ui-button ui-outline ui-normal" id="list-cancel" hidden="">Cancel</button><!-- /ui:actions --></div>
     </section>
     <div id="board">
       <div class="board-heading"><h1 id="board-title" tabindex="-1">My board</h1><button id="edit-board" class="icon-button" aria-label="Edit board and goals" title="Edit board and goals"><span aria-hidden="true">\u270E</span></button></div>
       <div class="row"><p id="count">24 goals and a free tile</p></div>
       <section class="grid" id="grid" aria-label="Annual bingo board"></section>
-      <footer><button id="next" class="primary">Add a goal</button><button id="import-board" type="button">Import goals</button></footer>
+      <footer><!-- ui:footer --><button data-slot="button" data-variant="default" data-size="default" class="ui-button primary ui-normal" id="next">Add a goal</button><button data-slot="button" data-variant="outline" data-size="default" class="ui-button ui-outline ui-normal" id="import-board" type="button">Import goals</button><!-- /ui:footer --></footer>
 
 
     </div>
@@ -108,8 +107,7 @@ return tileFace;
         <h2>Your profile</h2>
         <form id="profile-form">
           <div class="profile-photo"><div id="avatar" class="avatar" aria-hidden="true"></div><label class="photo-picker">Profile photo<input id="profile-photo" type="file" accept="image/*"></label></div>
-          <label>Display name<input id="display-name" autocomplete="name" maxlength="60" required></label>
-          <button class="primary" type="submit">Save profile</button>
+          <!-- ui:profile --><label>Display name<input data-slot="input" class="ui-field" id="display-name" autoComplete="name" maxLength="60" required=""/></label><button data-slot="button" data-variant="default" data-size="default" class="ui-button primary ui-normal" type="submit">Save profile</button><!-- /ui:profile -->
         </form>
         <button id="signout" hidden>Sign out</button>
       </div>
@@ -150,10 +148,7 @@ return tileFace;
     <div class="row"><h2 id="welcome-code-title">Are you part of a village?</h2><button class="icon-button close" type="button" aria-label="Close invitation">\xD7</button></div>
     <form id="welcome-code-form">
       <label for="welcome-code-value">Please enter the village code.</label>
-      <input required id="welcome-code-value" maxlength="40" placeholder="XXXX-XXXX" autocapitalize="characters" spellcheck="false" autofocus>
-      <p id="code-error" class="error" role="alert"></p>
-      <button class="primary" type="submit">Continue</button>
-      <button class="close" type="button">Skip for now</button>
+      <!-- ui:code --><input data-slot="input" class="ui-field" required="" id="welcome-code-value" maxLength="40" placeholder="XXXX-XXXX" autoCapitalize="characters" spellCheck="false" autofocus=""/><p id="code-error" class="error" role="alert"></p><button data-slot="button" data-variant="default" data-size="default" class="ui-button primary ui-normal" type="submit">Continue</button><button data-slot="button" data-variant="outline" data-size="default" class="ui-button ui-outline ui-normal close" type="button">Skip for now</button><!-- /ui:code -->
     </form>
   </dialog>
   <dialog id="celebration" aria-labelledby="celebration-heading">
@@ -210,25 +205,23 @@ return tileFace;
   <dialog id="name-dialog" aria-labelledby="name-heading">
     <div class="row"><h2 id="name-heading">Edit board and goals</h2><button type="button" class="icon-button close" aria-label="Close board name editor"><span aria-hidden="true">\xD7</span></button></div>
     <form id="name-form">
-      <label>Board name<input id="board-name" maxlength="60" required></label>
-      <button class="primary" type="submit">Save board name</button>
+      <!-- ui:rename --><label>Board name<input data-slot="input" class="ui-field" id="board-name" maxLength="60" required=""/></label><button data-slot="button" data-variant="default" data-size="default" class="ui-button primary ui-normal" type="submit">Save board name</button><!-- /ui:rename -->
       <p id="name-error" class="error" role="status"></p>
     </form>
   </dialog>
-  <details id="dev-panel"><summary>Developer preview</summary>
-    <label>Preview state<select id="dev-state"><option value="">Live site</option>
-      <option value="out-new">Signed out \xB7 new user</option><option value="out-existing">Signed out \xB7 existing user</option>
-      <option value="in-new">Signed in \xB7 new user</option><option value="in-existing">Signed in \xB7 existing user</option>
-    <option value="in-village">3 Villages \xB7 10 friends joined</option></select></label></details>
   <footer class="club-credit">
     <img src="/club-footer.png" alt="Chinese Wives Club crest" width="136" height="136">
     <p>A Chinese Wives Club game<br><span lang="zh-Hant">\u592A\u592A\u6703</span> \xB7 Est. 1994</p>
   </footer>
   <script src="/tile-faces.js" defer><\/script>
+  <!-- ui:templates --><template id="ui-input"><input data-slot="input" class="ui-field"/></template><template id="ui-textarea"><textarea data-slot="textarea" class="ui-field"></textarea></template><template id="ui-outline"><button data-slot="button" data-variant="outline" data-size="default" class="ui-button ui-outline ui-normal" type="button"></button></template><template id="ui-primary"><button data-slot="button" data-variant="default" data-size="default" class="ui-button primary ui-normal" type="button"></button></template><!-- /ui:templates -->
   <script src="/app.js?v=village" defer><\/script>
 </body>
 </html>
 `],"/style.css":["text/css; charset=utf-8",`* { box-sizing: border-box; }
+.ui-button:focus-visible,.ui-field:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.activity-empty{text-align:center;padding:40px 20px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+.activity-empty p{max-width:34ch;margin:8px auto 0}
 :root { color-scheme: light; --ink: #235839; --action: #3d9a64; --selection: #e5f4eb; --paper: #f8f3e5; --panel: #fffefa; --border: #afc6b9; --focus: #3d9a64; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
@@ -519,7 +512,7 @@ h1 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.05em; }
 @media(max-width:440px){.village-invite>div{grid-template-columns:minmax(0,1fr) 7.5rem;gap:8px}.village-invite button{font-size:14px}}
 #village .goal-face{text-align:center}
 
-.view-member{display:inline-flex;align-items:center;min-height:42px;padding:.45rem .8rem;color:var(--ink);border:1px solid var(--border);border-radius:8px;text-decoration:none}
+.view-member{font:inherit;background:transparent;display:inline-flex;align-items:center;min-height:42px;padding:.45rem .8rem;color:var(--ink);border:1px solid var(--border);border-radius:8px;text-decoration:none}
 #village>label{margin:.75rem 0 1.25rem}
 #village>label select{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:inherit;font:inherit;padding:.65rem}
 #village>.grid{margin-bottom:1.5rem}
@@ -679,12 +672,42 @@ dialog h2,dialog h1,#goal-drawer h1,#import-heading{font:500 clamp(19px,3vw,24px
 .activity-cheer:disabled{opacity:.45;cursor:default}
 .activity-cheer[aria-pressed=true]{opacity:1;background:#fff2ee}
 
-.village-choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
-.village-choices button[aria-pressed=true]{background:var(--action);border-color:var(--action);color:#fff}
-.board-carousel{margin:16px auto 30px;max-width:720px;touch-action:pan-y}
+#village.village-overview{max-width:650px}
+.village-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0 38px;padding-inline:16px}
+#village .village-heading h1{font-size:clamp(32px,5.4vw,44px);font-weight:600;letter-spacing:-.045em;margin:0}
+.village-actions{display:flex;align-items:center;gap:10px}
+.village-actions button:not(.view-member){background:none;border:0;border-radius:0;padding:7px 3px;font:500 15px/20px "Helvetica Neue",Arial,sans-serif;color:var(--ink);min-height:38px}
+.village-actions .view-member:hover{border-color:var(--border)}
+.village-actions button:not(.view-member):hover{color:var(--action);text-decoration:underline;text-underline-offset:4px}
+.village-choices{display:flex;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:20px 0 0;scrollbar-width:thin}
+.village-choices button,.village-choices button[aria-pressed=true]{position:relative;flex:none;min-height:50px;padding:14px 16px 16px;border:2px solid transparent;border-bottom:0;border-radius:15px 15px 0 0;background:none;color:var(--ink);font:500 14px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+.village-choices button[aria-pressed=true]{border-color:var(--border);background:var(--paper)}
+.village-choices button[aria-pressed=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:2px;background:var(--action)}
+.village-choices button:focus-visible{outline-offset:-5px}
+.village-choices button:hover{color:var(--action)}
+.village-choices+.village-content{border:2px solid var(--border);border-radius:20px;padding:16px 18px;margin-top:-2px}
+.village-choices:has(>button:first-child[aria-pressed=true])+.village-content{border-top-left-radius:0}
+.village-choices{position:relative;z-index:1}
+.village-content .village-members{margin-top:0}
+#village:not(.village-overview) .village-choices{border-bottom:1px solid var(--border);margin-bottom:20px}
+#village:not(.village-overview) .village-choices button{border-color:transparent}
+@media(max-width:560px){
+ .village-heading{margin:16px 0 22px;padding:0;gap:10px}
+ .village-actions button:not(.view-member){font-size:14px}
+ .village-choices{gap:0}
+ .village-choices button,.village-choices button[aria-pressed=true]{padding-inline:8px}
+ .village-choices button[aria-pressed=true]::after{left:8px;right:8px}
+ .village-choices+.village-content{padding:12px 9px}
+ .village-content .village-members li{gap:6px;flex-wrap:wrap}
+ .village-content .village-members li>div{min-width:90px}
+ .village-content .village-invite{padding-inline:8px}
+}
+.board-carousel{margin:16px auto 30px;width:100%;touch-action:pan-y}
 .board-carousel>strong{display:block;text-align:center;margin-bottom:12px}
 .carousel-controls{display:flex;align-items:center;gap:clamp(4px,1.2vw,12px)}
-.carousel-controls>div{min-width:0;flex:1}
+.carousel-controls>div{min-width:0;flex:1;margin:0}
+.carousel-controls{max-width:380px;margin:0 auto 10px}
+.carousel-controls .board-portrait{max-width:46%;height:auto;aspect-ratio:1}
 .carousel-controls>button{flex:none;width:clamp(28px,5vw,42px);min-height:44px;padding:0;font-size:24px}
 .board-members-section{margin-top:28px;border-top:1px solid var(--border);padding-top:20px}
 
@@ -760,7 +783,9 @@ dialog h2,dialog h1,#goal-drawer h1,#import-heading{font:500 clamp(19px,3vw,24px
 `],"/app.js":["application/javascript",`const $ = id => document.getElementById(id);
 const idPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const url = new URL(location.href);
-const preview = ['out-new','out-existing','in-new','in-existing','in-village'].includes(url.searchParams.get('preview')) ? url.searchParams.get('preview') : '';
+const localPreview=['localhost','127.0.0.1','[::1]'].includes(url.hostname) && Boolean($('dev-panel'));
+const preview = localPreview && ['out-new','out-existing','in-new','in-existing','in-village'].includes(url.searchParams.get('preview')) ? url.searchParams.get('preview') : '';
+const emptyActivity = preview==='in-village' && url.searchParams.get('feed')==='empty';
 const scratch = new Map();
 const deviceStore = preview ? {
   getItem: key => scratch.get(key) ?? null,
@@ -799,8 +824,13 @@ function element(tag, text = '', className = '') {
   return node;
 }
 
+function uiControl(kind) {
+  return $('ui-'+kind).content.firstElementChild.cloneNode(true);
+}
+
 function button(text, run, className) {
-  const node = element('button', text, className);
+  const node = className==='primary' ? uiControl('primary') : !className ? uiControl('outline') : element('button', text, className);
+  node.textContent=text;
   node.type = 'button';
   node.onclick = run;
   return node;
@@ -1101,7 +1131,7 @@ function render() {
 
 function field(container, text, value, { multiline = false, type = 'text', maxLength, readOnly = false } = {}) {
   const label = element('label', text);
-  const control = element(multiline ? 'textarea' : 'input');
+  const control = uiControl(multiline ? 'textarea' : 'input');
   if (!multiline) control.type = type;
   control.value = value;
   if (maxLength) control.maxLength = maxLength;
@@ -1186,7 +1216,7 @@ function prepareGoalRows() {
     tile.dataset.digits=String(numbers[i].length);
     for(const glyph of numbers[i]) tile.append(element('span',glyph));
     tile.append(element('b','\u842C'));
-    const input = element('input');
+    const input = uiControl('input');
     input.placeholder = 'Goal ' + (i + 1);
     input.setAttribute('aria-label', input.placeholder);
     input.value = saved.rows?.[i]?.title || '';
@@ -1603,17 +1633,22 @@ async function showWelcome() {
   await setupGoogle('welcome-google', ()=>enterBoard(true), await request('auth/config'));
 }
 
-$('dev-state').value = preview;
+if(localPreview){
+$('dev-state').value = preview==='in-village' && activeTab==='activity'?(emptyActivity?'activity-empty':'activity-demo'):preview;
 $('dev-panel').open = Boolean(preview);
+$('dev-state').onchange = e => switchPreview(e.target.value);
+}
 function switchPreview(value,signIn=false) {
+  if(!localPreview)return;
   const target = new URL(location.href);
   if(signIn)target.searchParams.set('signedIn','1');
-  for(const key of ['village','member','tab']) target.searchParams.delete(key);
+  for(const key of ['village','member','tab','feed']) target.searchParams.delete(key);
+  if(value==='activity-empty'){target.searchParams.set('feed','empty');value='activity-demo'}
+  if(value==='activity-demo'){value='in-village';target.searchParams.set('tab','activity');target.searchParams.set('village','sunday-club')}
   if (value) target.searchParams.set('preview', value);
   else target.searchParams.delete('preview');
   location.assign(target.href);
 }
-$('dev-state').onchange = e => switchPreview(e.target.value);
 
 const demoBoard = { me: 'sample', boardName: 'My board',identity:'Alex',group:null, signedIn: true,
   profile: { name: 'Alex', photo: '' }, names: {sample:'Alex'}, cheers:{},
@@ -1646,7 +1681,7 @@ if(preview==='in-village'){
     if([1,4,5,7,9].includes(index)) villages.push('trail-friends');
     demoPeople.push({account:board,board,name,photo:avatar.toDataURL(),villages});
     demoBoard.names[board]=name;
-    titles.slice(0,24).forEach((_,i)=>demoBoard.squares.push({owner:board,i,title:titles[(i+index)%25],done:i<[6,12,0,3,10,15,5,1,8,25][index]?now-(index*25+i)*3600000:0,completedBy:board}));
+    titles.slice(0,24).forEach((_,i)=>demoBoard.squares.push({owner:board,i,title:titles[(i+index)%25],done:!emptyActivity && i<[6,12,0,3,10,15,5,1,8,25][index]?now-(index*25+i)*3600000:0,completedBy:board}));
   });
 }
 async function previewRequest(path, body) {
@@ -1761,7 +1796,7 @@ function action(label, fn, primary=false) {
   return b;
 }
 function inputLabel(label, value='') {
-  const field=element('input');
+  const field=uiControl('input');
   field.value=value;
   const wrapper=element('label',label);
   wrapper.append(field);panel.append(wrapper);
@@ -1865,7 +1900,7 @@ async function enterBoard(freshSignIn=false) {
     viewingMember = '';
     activeTab = 'board';
     const destination = new URL(location.href);
-    for (const key of ['village','member','tab']) destination.searchParams.delete(key);
+    for (const key of ['village','member','tab','feed']) destination.searchParams.delete(key);
     history.replaceState(null,'',destination);
     await refresh();
   }
@@ -1886,8 +1921,8 @@ async function enterBoard(freshSignIn=false) {
 
 function displayTab() {
   const hasCompletions=state.squares.some(goal=>goal.done);
-  $('activity-tab').hidden=!hasCompletions;
-  if(activeTab==='activity' && !hasCompletions){
+  $('activity-tab').hidden=!hasCompletions && !emptyActivity;
+  if(activeTab==='activity' && !hasCompletions && !emptyActivity){
     activeTab=state.group?'village':'board';
     locationForView();
   }
@@ -1896,7 +1931,12 @@ function displayTab() {
     $('activity-context').textContent=state.group?.name || 'My board';
     const feed=$('activity-feed');
     feed.replaceChildren();
-    appendCompletions(feed,completedGoals());
+    if(hasCompletions) appendCompletions(feed,completedGoals());
+    else {
+      const empty=element('div','','activity-empty');
+      empty.append(element('strong','No completions yet'),element('p','When you or someone in your village checks off a goal, it’ll show up here.'));
+      feed.append(empty);
+    }
   }
   const settings = activeTab==='settings';
   if(settings && $('account').hidden) showSettings();
@@ -1957,17 +1997,21 @@ function renderVillage() {
     root.append(button('Back to My Villages',()=>{viewingMember='';locationForView();renderVillage();}),element('h1',friend.name+'\u2019s board'));
     root.insertBefore(portrait(friend,'board-portrait'),root.lastElementChild);root.append(friendGrid(friend));return;
   }
-  root.append(element('h1',activeTab==='friends'?'Village boards':(state.group?.name || 'My Villages')));
+  if(activeTab==='friends')root.append(element('h1','Village boards'));
   if(activeTab==='village'){
-    root.append(button('Create a Village',()=>{
+    const heading=element('div','','village-heading');
+    const actions=element('div','','village-actions');
+    heading.append(element('h1','My Villages'),actions);
+    root.append(heading);
+    actions.append(button('Create Village',()=>{
       page('Create a Village');
       const name=inputLabel('Village name');name.maxLength=60;
       action('Create a Village',async()=>{const created=await api('create-group',{name:name.value});await openVillage(created.id);},true);name.focus();
-    },'primary'),button('Join a Village',()=>joinByCode()));
+    },'create-village view-member'),button('Join Village',()=>joinByCode()));
     if(!state.group) return;
   }
   if(!state.group){root.append(element('p','Join a Village to see its boards.'),button('My Villages',()=>switchTab('village')));return;}
-  if(state.groups?.length>1){
+  if(state.groups?.length){
     const tabs=element('nav','','village-choices');
     tabs.setAttribute('aria-label','Choose a Village');
     for(const group of state.groups){
@@ -1979,11 +2023,15 @@ function renderVillage() {
       tab.setAttribute('aria-pressed',String(group.id===state.group.id));tabs.append(tab);
     }
     root.append(tabs);
+    const current=tabs.querySelector('[aria-pressed=true]');
+    if(current)tabs.scrollLeft=Math.max(0,current.offsetLeft-(tabs.clientWidth-current.offsetWidth)/2);
   } else if(activeTab==='friends') root.append(element('p',state.group.name));
   if(activeTab==='friends'){
     root.append(boardCarousel(members));
   }
-  if(members.length===1 && activeTab==='village') root.append(element('p','No one has joined yet.'));
+  const content=activeTab==='village'?element('div','','village-content'):root;
+  if(content!==root)root.append(content);
+  if(members.length===1 && activeTab==='village') content.append(element('p','No one has joined yet.'));
   else {
     const list=element('ul','','village-members');
     for(const m of [...members].sort((a,b)=>a.name.localeCompare(b.name))){
@@ -2010,31 +2058,46 @@ function renderVillage() {
     if(activeTab==='friends'){
       const section=element('section','','board-members-section');
       section.append(element('h2','Village members'),list);
-      root.append(section);
-    } else root.append(list);
+      content.append(section);
+    } else content.append(list);
 
   }
   if(activeTab==='friends')return;
   const invite=element('div','','village-invite');
-  for(const [label,value,cta,feedback] of [
-    ['Invite link',location.origin+'/?invite='+state.group.id,'Copy invite link','Link copied'],
-    ['Village code',state.group.code.match(/.{1,4}/g).join('-'),'Copy code','Code copied']]){
-    const row=element('div'),wrap=element('label',label),input=element('input');
+  const villageCode=state.group.code.match(/.{1,4}/g).join('-');
+  const inviteLink=location.origin+'/?invite='+state.group.id;
+  const message="Hello! Excited to share Life Bingo with you. Please join with Google, and once you're in, click Join a village with the code "+villageCode+".\\n\\nHere's the link: "+inviteLink;
+  for(const [label,value,cta,feedback,clipboardText] of [
+    ['Invite link',inviteLink,'Copy invite link','Invitation copied',message],
+    ['Village code',villageCode,'Copy code','Code copied',villageCode]]){
+    const row=element('div'),wrap=element('label',label),input=uiControl('input');
     input.value=value;input.readOnly=true;input.onclick=()=>input.select();wrap.append(input);
     const copy=button(cta,async()=>{
-      try { await navigator.clipboard.writeText(value); }
-      catch {input.select();if(!document.execCommand('copy')){announce('Select and copy the highlighted text.');return;}}
+      try { await navigator.clipboard.writeText(clipboardText); }
+      catch {
+        const fallback=element('textarea');
+        fallback.value=clipboardText;fallback.readOnly=true;fallback.rows=6;
+        fallback.setAttribute('aria-label','Copy '+label);
+        wrap.append(fallback);fallback.focus();fallback.select();
+        let copied=false;
+        try{copied=document.execCommand('copy')}catch{}
+        if(!copied){
+          fallback.onblur=()=>fallback.remove();
+          announce('Copy the highlighted text.');return;
+        }
+        fallback.remove();copy.focus({preventScroll:true});
+      }
       copy.textContent=feedback;announce(feedback);
       setTimeout(()=>copy.textContent=cta,2200);
     });
     if(label==='Invite link')copy.className='primary';
     row.append(wrap,copy);invite.append(row);
   }
-  root.append(invite);
+  content.append(invite);
   const wins=completedGoals();
   if(wins.length){
-    root.append(element('h2','Recent completions'));
-    appendCompletions(root,wins.slice(0,10));
+    content.append(element('h2','Recent completions'));
+    appendCompletions(content,wins.slice(0,10));
   }
 }
 function completedGoals(){
@@ -2048,6 +2111,26 @@ function completionAge(stamp, now) {
   if(hours<24) return hours+(hours===1?' hour ago':' hours ago');
   const days=Math.floor(hours/24);
   return days+(days===1?' day ago':' days ago');
+}
+function floatCheer(control){
+  const rect=control.getBoundingClientRect();
+  const glyph=element('span','好');
+  glyph.setAttribute('aria-hidden','true');
+  Object.assign(glyph.style,{
+    position:'fixed',left:(rect.left+rect.width/2)+'px',top:(rect.top+rect.height/2)+'px',
+    transform:'translate(-50%,-50%)',color:'#b73329',pointerEvents:'none',userSelect:'none',
+    font:'700 26px/1 "Songti SC",Georgia,serif',zIndex:'1000',textShadow:'0 1px 4px white'
+  });
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rise=Math.min(112,Math.max(20,rect.top));
+  document.body.append(glyph);
+  const motion=glyph.animate(reduced?[{opacity:1},{opacity:0}]:[
+    {transform:'translate(-50%,-50%) scale(.8)',opacity:1},
+    {transform:'translate(-65%,calc(-50% - 32px)) scale(1.25) rotate(-8deg)',opacity:1,offset:.24},
+    {transform:'translate(-32%,calc(-50% - '+rise*.72+'px)) scale(1.12) rotate(5deg)',opacity:.95,offset:.65},
+    {transform:'translate(-58%,calc(-50% - '+rise+'px)) scale(.9)',opacity:0}
+  ],{duration:reduced?240:1050,easing:'ease-out',fill:'forwards'});
+  motion.onfinish=motion.oncancel=()=>glyph.remove();
 }
 function appendCompletions(root,wins){
   const now=Date.now();
@@ -2070,6 +2153,7 @@ function appendCompletions(root,wins){
     const cheers=state.cheers[id] || [];
     const cheered=cheers.includes(state.me);
     const cheer=button('\u597D',event=>perform(event.currentTarget,async()=>{
+      if(typeof cheer.animate==='function')floatCheer(cheer);
       await api('cheer',{id});await refresh();
     }),'activity-cheer');
     cheer.disabled=goal.owner===state.me || cheered;
@@ -2111,7 +2195,7 @@ function boardCarousel(members){
   const prev=button('\u2039',()=>advance(-1)),next=button('\u203A',()=>advance(1));
   prev.setAttribute('aria-label','Previous board');next.setAttribute('aria-label','Next board');
   prev.hidden=next.hidden=slides.length<2;
-  controls.append(prev,area,next);carousel.append(portraits,title,controls);
+  controls.append(prev,portraits,next);carousel.append(controls,title,area);
   carousel.onkeydown=e=>{
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);}
   };
@@ -2151,7 +2235,7 @@ function friendGrid(friend) {
     }
     return grid;
 }
-`],"/sw.js":["application/javascript",`const CACHE = 'life-v26';
+`],"/sw.js":["application/javascript",`const CACHE = 'life-v34';
 const assets = ['/', '/app.js', '/tile-faces.js', '/style.css', '/manifest.json', '/icon.svg', '/welcome-portraits.jpg', '/club-crest.png', '/club-footer.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()));
