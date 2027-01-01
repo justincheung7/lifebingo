@@ -26,7 +26,7 @@ async function gate(req,res,landing){
     setCookie('lb_session',session,28800);
   }
   if(req.url==='/unlock'){
-    if(sessions.has(cookie('lb_session'))){res.writeHead(303,{Location:'/activity-empty'});res.end();return false}
+    if(sessions.has(cookie('lb_session'))){res.writeHead(303,{Location:'/?preview=in-village&village=supper-club'});res.end();return false}
     if(!codeHash||now>=expiresAt)return deny();
     if(req.method==='GET'){
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'"});
@@ -40,7 +40,7 @@ async function gate(req,res,landing){
     if(!codeHash||Date.now()>=expiresAt||createHash('sha256').update(code).digest('hex')!==codeHash)return deny();
     codeHash=null;
     grant();
-    res.writeHead(303,{Location:'/activity-empty'});res.end();return false;
+    res.writeHead(303,{Location:'/?preview=in-village&village=supper-club'});res.end();return false;
   }
   if(sessions.has(cookie('lb_session')))return true;
 

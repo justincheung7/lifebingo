@@ -20,8 +20,14 @@ Review the 24-goal migration on staging before deploying. A full legacy board om
 
 Optional email delivery requires EMAIL, MAIL_FROM, APP_URL and a monthly scheduled trigger on the first day of the month (UTC). The digest covers the prior UTC calendar month. Test with a staging sender before enabling delivery.
 
-## Private local development
+## Local development
 
-Run `npm ci --ignore-scripts` here first. Google must allow http://localhost:4173 as a JavaScript origin for the Life Bingo client. The preview server verifies the developer’s Google ID token before serving any simulated account, including [empty Activity](http://localhost:4173/activity-empty). Access expires after eight hours or a server restart. The deployed Worker does not include the developer panel.
+Run `npm ci --ignore-scripts` here first. The loopback-only server opens sample villages without authentication by default. Set LIFE_BINGO_PRIVATE=1 to require sign-in. In that mode Google must allow http://localhost:4173 as a JavaScript origin for the Life Bingo client. The preview server verifies the developer’s Google ID token before serving any simulated account, including [empty Activity](http://localhost:4173/activity-empty). Access expires after eight hours or a server restart. The deployed Worker does not include the developer panel.
 
-Edit the shadcn/ui controls in ui/controls.tsx and ui/build.tsx, then run `npm run build` to regenerate the marked HTML in the Worker. React runs only during the build. The Chinese navigation and mahjong tiles use the original app code.
+## Visual system
+
+Edit shared type, spacing, sizes, and layout in `ui/system.css`. Spacing tokens multiply a 4px unit. Standard pages use a 768px content column with responsive outer gutters. Headings use the title and section styles. The welcome artwork and illustrated game pieces keep their own proportions.
+
+Use `@/components/ui/button` for shadcn buttons. Choose default, outline, or ghost, with default, sm, or icon sizing. The member link uses the same component through `asChild`. Field components live in `ui/controls.tsx`. Add static controls and reusable client templates in `ui/build.tsx`. React runs at build time only.
+
+Run `npm run build` to regenerate the marked HTML and stylesheet regions in the Worker, then `npm test`. Check desktop and narrow mobile layouts with the local sample data before releasing.
